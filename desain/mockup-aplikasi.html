@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"DejaVu Sans",sans-serif}
+body{width:1600px;height:1000px;background:radial-gradient(900px 600px at 15% 0%,#3b1454 0%,transparent 60%),radial-gradient(900px 700px at 100% 100%,#4a1030 0%,transparent 55%),#12081f;color:#f3eefc;padding:44px}
+.win{background:#1b1029;border:1px solid #3a2456;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.titlebar{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#160b24;border-bottom:1px solid #2e1c47;font-size:13px;color:#b9a8d9}
+.dot{width:12px;height:12px;border-radius:50%}
+.head{display:flex;align-items:center;gap:18px;padding:24px 30px 6px}
+.logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#8b3dff,#ff2e88);display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;box-shadow:0 10px 26px rgba(255,46,136,.35)}
+h1{font-size:29px;letter-spacing:.2px}
+h1 span{background:linear-gradient(90deg,#b78bff,#ff5ca8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9a8d9;font-size:14px;margin-top:3px}
+.badge{margin-left:auto;background:#2a1745;border:1px solid #4a2b78;color:#d9c6ff;padding:7px 14px;border-radius:999px;font-size:12.5px}
+.body{padding:18px 30px 26px;display:flex;flex-direction:column;gap:16px}
+.card{background:#211335;border:1px solid #352052;border-radius:16px;padding:16px 18px}
+.label{font-size:12px;letter-spacing:1.6px;color:#a68fd1;font-weight:bold;margin-bottom:10px}
+.links{background:#150a22;border:1px solid #33204f;border-radius:12px;padding:13px 16px;font-family:"DejaVu Sans Mono",monospace;font-size:14.5px;line-height:1.75;color:#cdbcf2}
+.links b{color:#ff7ab5;font-weight:normal}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:13px 26px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(90deg,#8b3dff,#ff2e88);color:#fff;box-shadow:0 10px 24px rgba(255,46,136,.30)}
+.ghost{background:#2a1745;color:#e6dbff;border:1px solid #4a2b78}
+.stop{background:transparent;color:#ff7a7a;border:1px solid #6e2b3a}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:12px;color:#b9a8d9;font-size:13.5px}
+.spin{background:#150a22;border:1px solid #33204f;border-radius:10px;padding:9px 14px;color:#fff;font-weight:bold}
+.seg{display:flex;background:#150a22;border:1px solid #33204f;border-radius:11px;padding:4px}
+.seg div{padding:8px 16px;border-radius:8px;font-size:13.5px;color:#b9a8d9}
+.seg .on{background:linear-gradient(90deg,#8b3dff,#ff2e88);color:#fff;font-weight:bold}
+.folder{display:flex;align-items:center;gap:12px;color:#b9a8d9;font-size:13.5px}
+.folder .path{flex:1;background:#150a22;border:1px solid #33204f;border-radius:11px;padding:11px 16px;color:#e6dbff;font-family:"DejaVu Sans Mono",monospace;font-size:13.5px}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.qhead .label{margin:0}
+.small{margin-left:auto;display:flex;gap:8px}
+.small div{background:#2a1745;border:1px solid #4a2b78;color:#d9c6ff;font-size:12.5px;padding:7px 13px;border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:10px 8px;border-top:1px solid #2c1a47;vertical-align:middle}
+.chk{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#8b3dff,#ff2e88);color:#fff;text-align:center;line-height:22px;font-size:14px}
+.chk.off{background:#150a22;border:1px solid #4a2b78;color:transparent}
+.thumb{width:74px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.t1{background:linear-gradient(135deg,#5b2ea6,#c2185b)}.t2{background:linear-gradient(135deg,#243b8f,#7b1fa2)}.t3{background:linear-gradient(135deg,#00695c,#5b2ea6)}.t4{background:linear-gradient(135deg,#8e24aa,#283593)}
+.dur{color:#a68fd1;font-size:13px;text-align:right}
+.st{font-size:12px;font-weight:bold;padding:5px 12px;border-radius:999px;text-align:center}
+.done{background:#123324;color:#5eeaa0}.wait{background:#2a1745;color:#cdbcf2}.skip{background:#33270f;color:#ffd166}
+.prog{display:flex;align-items:center;gap:16px}
+.bar{flex:1;height:12px;background:#150a22;border:1px solid #33204f;border-radius:999px;overflow:hidden}
+.fill{width:68%;height:100%;background:linear-gradient(90deg,#8b3dff,#ff2e88);border-radius:999px}
+.pct{font-weight:bold;font-size:15px}
+.log{background:#0e0618;border:1px solid #2c1a47;border-radius:12px;padding:12px 16px;font-family:"DejaVu Sans Mono",monospace;font-size:13px;line-height:1.8;color:#9fd8b4}
+.log .y{color:#ffd166}.log .w{color:#cdbcf2}
+.chips{display:flex;gap:10px;justify-content:center;padding-top:2px}
+.chips div{border:1px solid #3a2456;color:#cdbcf2;font-size:12.5px;padding:7px 15px;border-radius:999px;background:rgba(42,23,69,.55)}
+</style></head><body>
+<div class="win">
+  <div class="titlebar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><span style="margin-left:8px">NEO56 - Music Downloader</span></div>
+  <div class="head">
+    <div class="logo">♪</div>
+    <div><h1>NEO56 <span>Music Downloader</span></h1><div class="sub">Download audio &amp; thumbnail YouTube — batch link, playlist, atau scan channel</div></div>
+    <div class="badge">v2.0 · MP3 320 / WAV</div>
+  </div>
+  <div class="body">
+    <div class="card">
+      <div class="label">LINK — SATU LINK PER BARIS</div>
+      <div class="links">https://youtube.com/@channelmusik<br>https://youtu.be/<b>KV8_DHa_RNc</b></div>
+    </div>
+    <div class="row">
+      <button class="btn primary">⬇&nbsp; Download</button>
+      <button class="btn ghost">Scan Channel</button>
+      <button class="btn stop">■&nbsp; Stop</button>
+      <div class="ctl">Max <span class="spin">0</span> video
+        <div class="seg"><div class="on">Audio</div><div>Thumbnail</div><div>Keduanya</div></div>
+        <div class="seg"><div class="on">MP3</div><div>WAV</div></div>
+      </div>
+    </div>
+    <div class="folder">Folder tujuan <div class="path">~/Downloads/Music</div><button class="btn ghost" style="padding:10px 18px;font-size:13.5px">Browse…</button></div>
+    <div class="card">
+      <div class="qhead"><div class="label">ANTRIAN / HASIL SCAN CHANNEL</div>
+        <div class="small"><div>Select All</div><div>Uncheck All</div><div>Hapus Antrian</div></div></div>
+      <table>
+        <tr><td style="width:34px"><div class="chk">✓</div></td><td style="width:90px"><div class="thumb t1">▶</div></td><td>Los 30 Mejores Temas de Amor | Canciones de Amor Para Recordar</td><td class="dur">1:30:54</td><td style="width:110px"><div class="st done">Selesai</div></td></tr>
+        <tr><td><div class="chk">✓</div></td><td><div class="thumb t2">▶</div></td><td>Midnight FM — Songs You Listen to When You Can't Sleep at 2AM</td><td class="dur">1:02:10</td><td><div class="st done">Selesai</div></td></tr>
+        <tr><td><div class="chk">✓</div></td><td><div class="thumb t3">▶</div></td><td>Sleep Radio — Calm Love Songs for Stress Relief</td><td class="dur">58:41</td><td><div class="st wait">Mengunduh…</div></td></tr>
+        <tr><td><div class="chk off">✓</div></td><td><div class="thumb t4">▶</div></td><td style="color:#8f7cb8">Golden Warm Radio — Don't Let It Fade Away</td><td class="dur">36:12</td><td><div class="st skip">Sudah ada</div></td></tr>
+      </table>
+    </div>
+    <div class="prog"><div class="bar"><div class="fill"></div></div><div class="pct">68% · 3/4</div></div>
+    <div class="log"><span class="w">[3/4] Sleep Radio — Calm Love Songs for Stress Relief</span><br>[ok] selesai — MP3 320 kbps tersimpan di folder tujuan<br><span class="y">[skip] sudah ada di folder, tidak didownload ulang</span></div>
+    <div class="chips"><div>Batch link</div><div>Scan channel</div><div>MP3 320 · WAV</div><div>Thumbnail JPG</div><div>Skip duplikat</div><div>Resume otomatis</div></div>
+  </div>
+</div>
+</body></html>
