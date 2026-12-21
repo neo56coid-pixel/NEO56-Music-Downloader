@@ -1,0 +1,5 @@
+name: "youtube_music_downloader"
+title: "YouTube Music Downloader"
+description: "Download audio MP3 atau WAV dan thumbnail dari link video, playlist, atau scan channel YouTube secara batch dengan yt-dlp, lengkap dengan pilihan nomor, limit jumlah, dan skip file yang sudah ada. Gunakan saat pengguna memberi link YouTube dan minta audionya atau thumbnailnya diunduh."
+category: "Media"
+include_in_prompt: true
